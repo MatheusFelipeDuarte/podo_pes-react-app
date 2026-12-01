@@ -1,96 +1,53 @@
-import { Button } from "@/components/ui/button";
-import { ChevronDown, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { PROCEDURES } from "@/data/procedures";
+import { getWhatsAppUrl } from "@/data/clinic";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 
 const Services = () => {
-  const services = [
-    {
-      title: "Podologia Completa",
-      description: "Uma abordagem completa para cuidar de seus pés, incluindo cuidados, diagnóstico e tratamento personalizado. (Desbaste de calos e calosidades, corte técnico, hidratação, finalizando com massagem relaxante simples)."
-    },
-    {
-      title: "Desbaste de calos e calosidades",
-      description: "A eliminação de calos é feita através da remoção cuidadosa da camada de pele dura e áspera, aliviando o desconforto e a pressão ao caminhar."
-    },
-    {
-      title: "Unha Infeccionada",
-      description: "A terapia para unhas infeccionadas visa tratar e eliminar a inflamação de forma segura, com curativos adequados e alívio do incômodo."
-    },
-    {
-      title: "Fissuras (Rachaduras)",
-      description: "A solução para rachaduras envolve o tratamento para curar o tecido rachado e prevenir mais danos, melhorando assim o conforto e a aparência."
-    },
-    {
-      title: "Verruga Plantar (HPV)",
-      description: "Na extração de verrugas, é feito um procedimento seguro para remover a verruga plantar (ou HPV) e evitar sua recorrência."
-    },
-    {
-      title: "Hidratação profunda de parafina quente - SPA",
-      description: "É uma técnica que utiliza hidratação intensiva para nutrir profundamente a pele dos pés, ajudando a amaciar e aliviar a pele seca e rachada (Podologia simples: Corte técnico, polimento com broca, lixamento plantar, hodratação com parafina e massagem simples)."
-    },
-    {
-      title: "Reflexologia Podal (Massagem relaxante e Anti-stress)",
-      description: "Esta é uma massagem relaxante nos pés que tem como objetivo aliviar o estresse e promover o bem-estar através de pontos de pressão estratégicos, tratando enxaquecas, cólicas, insônia e etc."
-    },
-    {
-      title: "Micoses de unhas (fungos)",
-      description: "A terapia para fungos em unhas envolve a aplicação de tratamentos tópicos e laserterapia para eliminar a infecção fungica e recuperar a saúde da unha."
-    },
-    {
-      title: "Pés Diabéticos",
-      description: "Este é um cuidado especializado que se concentra em prevenir e tratar problemas nos pés que podem surgir em pessoas diabéticas, incluindo úlceras e infecções."
-    },
-    {
-      title: "Tratamento de Órteses (Correção de unha)",
-      description: "A solução envolve a colocação de dispositivos ortopédicos que ajudam a corrigir e aliviar a pressão da unha, melhorando a condição da lâmina."
-    },
-    {
-      title: "Podopediatria",
-      description: "Cuidados especializados para os pés de bebês, crianças e adolescentes, com técnicas suaves e preventivas para tratar alterações e garantir um crescimento saudável."
-    }
-  ];
-
   return (
-    <section id="servicos" className="py-16 lg:py-24 bg-gradient-soft border-y border-border/40">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-14">
-          <h2 className="text-3xl lg:text-4xl font-extrabold text-foreground">
-            Nossos Serviços
+    <section id="procedimentos" className="py-16 lg:py-24 bg-[#f4f7f8] border-b border-border/60">
+      <div className="mx-auto px-4 sm:px-6 lg:px-[8%] max-w-[1440px]">
+        <div className="text-center max-w-4xl mx-auto mb-12">
+          <h2 className="heading-fluid font-serif text-foreground">
+            Procedimentos e tratamentos para alívio dos{" "}
+            <span className="text-primary-deep">seus pés.</span>
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 mb-12">
-          {services.map((item, index) => (
-            <div
-              key={index}
-              className="bg-white p-7 sm:p-8 rounded-2xl border border-border shadow-soft hover:shadow-medium transition-smooth space-y-4"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+          {PROCEDURES.map((procedure) => (
+            <Link
+              key={procedure.slug}
+              to={`/procedimentos/${procedure.slug}`}
+              className="editorial-card min-h-[164px] p-7 flex flex-col items-center justify-center text-center group"
             >
-              <h2 className="text-xl sm:text-2xl font-bold text-foreground">
-                {item.title}
-              </h2>
-              <div className="w-16 h-0.5 bg-primary"></div>
-              <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-                {item.description}
+              <h3 className="font-serif text-[1.35rem] font-medium text-foreground group-hover:text-primary-deep transition-colors">
+                {procedure.title}
+              </h3>
+              <p className="text-[0.92rem] text-muted-foreground mt-2 leading-snug">
+                {procedure.shortDesc}
               </p>
-            </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-deep mt-4">
+                <span>Saiba mais</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
           ))}
         </div>
 
-        <div className="text-center">
-          <Button
-            size="lg"
-            className="bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-8 py-6 rounded-md shadow-medium hover:scale-105 transition-smooth w-full sm:w-auto"
-            asChild
+        <div className="flex justify-center">
+          <a
+            href={getWhatsAppUrl("Olá! Gostaria de agendar um procedimento no Espaço Pés.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-pill btn-pill--whatsapp"
           >
-            <a
-              href="https://wa.me/5511947578967?text=Ol%C3%A1,%20venho%20do%20site%20e%20gostaria%20de%20agendar%20um%20tratamento."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2"
-            >
-              <ChevronDown className="w-5 h-5" />
-              <span>AGENDAR TRATAMENTO</span>
-            </a>
-          </Button>
+            <span className="btn-pill-icon bg-[#25D366] text-white shadow-[0_0_16px_rgba(37,211,102,0.45)]">
+              <WhatsAppIcon className="w-5 h-5" />
+            </span>
+            <span>Agendar Consulta</span>
+          </a>
         </div>
       </div>
     </section>

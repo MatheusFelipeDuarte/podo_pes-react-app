@@ -1,62 +1,67 @@
-import { Button } from "@/components/ui/button";
-import { ChevronDown } from "lucide-react";
-import clinicHero from "@/assets/hero-clinic.jpg";
+import { ShieldCheck, GraduationCap, HeartHandshake, Zap } from "lucide-react";
 
 const ClinicFeatures = () => {
+  const pillars = [
+    {
+      icon: ShieldCheck,
+      colorClass: "text-primary",
+      title: "Biossegurança Hospitalar",
+      description:
+        "Instrumentais esterilizados em autoclave, embalados individualmente e materiais 100% descartáveis."
+    },
+    {
+      icon: GraduationCap,
+      colorClass: "text-secondary",
+      title: "Especialista Certificada",
+      description:
+        "Graduada em Podologia (UniCesumar), Técnica em Nutrição e pós-graduada em Pé Diabético (Facuminas)."
+    },
+    {
+      icon: HeartHandshake,
+      colorClass: "text-accent",
+      title: "Atendimento Individualizado",
+      description:
+        "Consultas particulares com hora marcada em sala reservada, sem filas ou pressa."
+    },
+    {
+      icon: Zap,
+      colorClass: "text-primary",
+      title: "Tecnologia e Precisão",
+      description:
+        "Laserterapia, alta frequência, eletrocautério e órteses modernas para recuperação confortável."
+    }
+  ];
+
   return (
-    <section className="py-16 lg:py-24 bg-gradient-soft border-b border-border/40" id="sobre-clinica">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6 text-left">
-            <h2 className="text-3xl lg:text-4xl font-extrabold text-foreground leading-tight">
-              Descubra a melhor clínica de podologia em Mogi das Cruzes para cuidar dos seus pés.
-            </h2>
+    <section id="diferenciais" className="py-16 lg:py-24 bg-surface-dark text-white">
+      <div className="mx-auto px-4 sm:px-6 lg:px-[8%] max-w-[1440px]">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-accent mb-2">
+            Diferenciais da Clínica
+          </p>
+          <h2 className="heading-fluid font-serif text-white">
+            Por que cuidar dos seus pés no{" "}
+            <span className="text-primary">Espaço Pés</span>
+          </h2>
+        </div>
 
-            <div>
-              <Button
-                size="lg"
-                className="bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-8 py-6 rounded-md shadow-soft hover:scale-105 transition-smooth w-full sm:w-auto"
-                asChild
-              >
-                <a
-                  href="https://wa.me/5511947578967?text=Ol%C3%A1,%20venho%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2"
-                >
-                  <ChevronDown className="w-5 h-5" />
-                  <span>AGENDAR TRATAMENTO</span>
-                </a>
-              </Button>
-            </div>
-
-            <div className="space-y-4 text-base sm:text-lg text-foreground/90 leading-relaxed pt-2">
-              <p>
-                Encontre na clínica <strong>Espaço Pés</strong> em Mogi das Cruzes a profissional Podóloga <strong>Dayane Camarinha</strong>, especializada em podologia para pés diabéticos pela Universidade Facuminas.
-              </p>
-              <p>
-                Cuide da saúde dos seus pés com excelência, biossegurança hospitalar e cuidado humanizado.
-              </p>
-              <p className="font-bold text-foreground">
-                Agende sua consulta agora!
-              </p>
-            </div>
-          </div>
-
-          <div className="flex justify-center">
-            <div className="rounded-3xl overflow-hidden shadow-strong border-4 border-white w-full max-w-[480px] aspect-[4/3] relative">
-              <img
-                src={clinicHero}
-                alt="Espaço Pés - Podologia Especializada em Mogi das Cruzes"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-              <div className="absolute bottom-4 left-4 right-4 text-white text-center">
-                <p className="font-bold text-base">Espaço Pés - Mogi das Cruzes</p>
-                <p className="text-xs text-white/90">Atendimento personalizado com hora marcada</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div key={pillar.title} className="text-center flex flex-col items-center px-2">
+                <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-5">
+                  <Icon className={`w-6 h-6 ${pillar.colorClass}`} aria-hidden="true" />
+                </div>
+                <h3 className="text-base font-semibold text-white mb-2">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm text-white/75 font-light leading-relaxed max-w-xs">
+                  {pillar.description}
+                </p>
               </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

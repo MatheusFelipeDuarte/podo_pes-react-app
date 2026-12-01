@@ -18,51 +18,42 @@ const BeforeAfterGallery = () => {
   const slides = [
     {
       title: "Desencravamento de Unha (Onicocriptose)",
-      description: "Remoção técnica da espícula causadora de dor e inflamação lateral, com alívio imediato e sem necessidade de anestesia invasiva.",
+      description:
+        "Remoção técnica da espícula causadora de dor e inflamação lateral, com alívio imediato e sem necessidade de cirurgia.",
       beforeImage: onicoAntes,
-      afterImage: onicoDepois,
-      beforeLabel: "Antes",
-      afterLabel: "Depois"
+      afterImage: onicoDepois
     },
     {
       title: "Desbaste de Calosidades e Helomas",
-      description: "Desbaste seguro e indolor de camadas hiperqueratósicas na região plantar, devolvendo conforto instantâneo ao pisar.",
+      description:
+        "Desbaste seguro e indolor de camadas hiperqueratósicas na região plantar, devolvendo conforto instantâneo ao pisar.",
       beforeImage: desbasteAntes,
-      afterImage: desbasteDepois,
-      beforeLabel: "Antes",
-      afterLabel: "Depois"
+      afterImage: desbasteDepois
     },
     {
       title: "Tratamento de Fissuras e Rachaduras",
-      description: "Assepsia, hidratação oclusiva profunda e fechamento de fissuras abertas nos calcanhares.",
+      description: "Assepsia, hidratação oclusiva profunda e recuperação de fissuras nos calcanhares.",
       beforeImage: rachadurasAntes,
-      afterImage: rachadurasDepois,
-      beforeLabel: "Antes",
-      afterLabel: "Depois"
+      afterImage: rachadurasDepois
     },
     {
       title: "Aplicação de Órtese Corretiva",
       description: "Correção gradual da curvatura da lâmina ungueal que pressionava as dobras laterais do dedo.",
       beforeImage: orteseAntes,
-      afterImage: orteseDepois,
-      beforeLabel: "Antes",
-      afterLabel: "Depois"
+      afterImage: orteseDepois
     },
     {
       title: "Pé Diabético",
-      description: "Pé de pessoa com diabete (pé de risco), neuropatia diabética, falta de sensibilidade nos pés, prevenção de amputações.",
+      description: "Cuidado preventivo rigoroso para pés sensíveis e prevenção de complicações em pacientes diabéticos.",
       beforeImage: diabetesAntes,
-      afterImage: diabetesDepois,
-      beforeLabel: "Antes",
-      afterLabel: "Depois"
+      afterImage: diabetesDepois
     },
     {
       title: "Onicomicose",
-      description: "Tratamento especializado para eliminação de fungos e bactérias, restaurando a estrutura, espessura e crescimento saudável das unhas.",
+      description:
+        "Tratamento especializado para eliminação de fungos e restauração da estrutura saudável das unhas.",
       beforeImage: micoseAntes,
-      afterImage: micoseDepois,
-      beforeLabel: "Antes",
-      afterLabel: "Depois"
+      afterImage: micoseDepois
     }
   ];
 
@@ -77,21 +68,24 @@ const BeforeAfterGallery = () => {
   };
 
   return (
-    <section className="py-16 lg:py-24 bg-gradient-soft border-b border-border/40" id="resultados">
-      <div className="container mx-auto px-4 max-w-5xl text-center">
-        <h2 className="text-3xl lg:text-4xl font-extrabold text-foreground mb-4">
-          Resultados: Antes e Depois
+    <section id="resultados" className="py-16 lg:py-24 bg-white border-b border-border/50">
+      <div className="mx-auto px-4 sm:px-6 lg:px-[8%] max-w-[1200px] text-center">
+        <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-accent-deep mb-2">
+          Evolução Clínica
+        </p>
+        <h2 className="heading-fluid font-serif text-foreground mb-4">
+          Resultados: Antes e <span className="text-primary-deep">Depois</span>
         </h2>
-        <p className="text-muted-foreground text-base sm:text-lg mb-12 max-w-2xl mx-auto">
-          Confira a evolução real de procedimentos realizados na clínica Espaço Pés com técnicas modernas e indolores.
+        <p className="text-muted-foreground text-base sm:text-lg mb-10 max-w-2xl mx-auto">
+          Confira a evolução real de procedimentos realizados no Espaço Pés com técnicas modernas e seguras.
         </p>
 
-        <div className="relative bg-white rounded-3xl p-6 sm:p-10 border border-border shadow-medium">
+        <div className="bg-gradient-soft rounded-2xl p-6 sm:p-10 border border-primary/25 shadow-panel">
           <div className="mb-6">
-            <span className="text-xs font-bold uppercase tracking-wider text-primary bg-primary-soft px-3 py-1 rounded-full">
+            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary-deep bg-white px-3.5 py-1 rounded-full border border-primary/25">
               Caso {currentIndex + 1} de {slides.length}
             </span>
-            <h3 className="text-xl sm:text-2xl font-bold text-foreground mt-2">
+            <h3 className="font-serif text-xl sm:text-2xl font-medium text-foreground mt-3">
               {slides[currentIndex].title}
             </h3>
             <p className="text-muted-foreground text-sm sm:text-base mt-2 max-w-xl mx-auto">
@@ -100,54 +94,61 @@ const BeforeAfterGallery = () => {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-6 my-8">
-            <div className="relative rounded-2xl overflow-hidden border border-destructive/20 bg-muted shadow-soft aspect-[4/3] group">
+            <div className="relative rounded-xl overflow-hidden border border-border bg-muted aspect-[4/3] group">
               <img
                 src={slides[currentIndex].beforeImage}
                 alt={`Antes - ${slides[currentIndex].title}`}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
               />
-              <span className="absolute top-4 left-1/2 -translate-x-1/2 z-10 text-xs font-black uppercase tracking-wider bg-destructive text-white px-4 py-1.5 rounded-full shadow-md">
-                {slides[currentIndex].beforeLabel}
+              <span className="absolute top-3 left-3 text-xs font-bold uppercase tracking-wider bg-surface-dark/90 text-white px-3.5 py-1 rounded-full">
+                Antes
               </span>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden border border-primary/20 bg-muted shadow-soft aspect-[4/3] group">
+            <div className="relative rounded-xl overflow-hidden border border-primary/40 bg-muted aspect-[4/3] group">
               <img
                 src={slides[currentIndex].afterImage}
                 alt={`Depois - ${slides[currentIndex].title}`}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
               />
-              <span className="absolute top-4 left-1/2 -translate-x-1/2 z-10 text-xs font-black uppercase tracking-wider bg-primary text-white px-4 py-1.5 rounded-full shadow-md">
-                {slides[currentIndex].afterLabel}
+              <span className="absolute top-3 left-3 text-xs font-bold uppercase tracking-wider bg-primary-deep text-white px-3.5 py-1 rounded-full">
+                Depois
               </span>
             </div>
           </div>
 
           <div className="flex items-center justify-center gap-4">
             <button
+              type="button"
               onClick={prevSlide}
-              className="p-3 rounded-full bg-white border border-border hover:bg-muted shadow-sm transition-smooth"
-              aria-label="Anterior"
+              className="p-3 rounded-full bg-white border border-border hover:border-primary shadow-soft transition-colors active:scale-95"
+              aria-label="Caso anterior"
             >
-              <ChevronLeft className="w-6 h-6 text-foreground" />
+              <ChevronLeft className="w-5 h-5 text-foreground" />
             </button>
-            <div className="flex gap-2">
-              {slides.map((_, i) => (
+            <div className="flex items-center gap-2">
+              {slides.map((slide, i) => (
                 <button
-                  key={i}
+                  key={slide.title}
+                  type="button"
                   onClick={() => setCurrentIndex(i)}
-                  className={`w-3 h-3 rounded-full transition-all ${currentIndex === i ? "bg-primary w-6" : "bg-border"
-                    }`}
-                  aria-label={`Slide ${i + 1}`}
+                  className={`h-2.5 rounded-full transition-all ${
+                    currentIndex === i ? "bg-primary-deep w-7" : "bg-border w-2.5 hover:bg-primary/60"
+                  }`}
+                  aria-label={`Ver caso ${i + 1}: ${slide.title}`}
+                  aria-current={currentIndex === i ? "true" : undefined}
                 />
               ))}
             </div>
             <button
+              type="button"
               onClick={nextSlide}
-              className="p-3 rounded-full bg-white border border-border hover:bg-muted shadow-sm transition-smooth"
-              aria-label="Próximo"
+              className="p-3 rounded-full bg-white border border-border hover:border-primary shadow-soft transition-colors active:scale-95"
+              aria-label="Próximo caso"
             >
-              <ChevronRight className="w-6 h-6 text-foreground" />
+              <ChevronRight className="w-5 h-5 text-foreground" />
             </button>
           </div>
         </div>
