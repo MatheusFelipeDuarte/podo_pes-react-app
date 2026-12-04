@@ -101,19 +101,19 @@ export const HOME_FAQS = [
       "A consulta inicia com avaliação clínica dos seus pés, unhas e histórico de saúde. Em seguida realizamos o procedimento indicado com duração média de 40 a 60 minutos, de forma tranquila e sem pressa."
   },
   {
-    question: "O tratamento para unha encravada ou calos é doloroso?",
+    question: "O tratamento de podologia é doloroso?",
     answer:
-      "Os procedimentos podológicos não causam dor. Utilizamos técnicas conservadoras e delicadas para aliviar o incômodo desde o primeiro atendimento, mesmo quando há sensibilidade prévia."
+      "A maioria dos tratamentos são indolor e os procedimentos são realizados com técnica delicadas e equipamentos adequados para reduzir ao máximo o desconforto. Situações como unha encravada com infecção tendem a aliviar a dor já na primeiro atendimento."
   },
   {
     question: "A clínica aceita convênios médicos?",
     answer:
-      "Trabalhamos exclusivamente com atendimento particular com hora marcada. Isso garante tempo dedicado, ambiente reservado, biossegurança rigorosa e acompanhamento individualizado."
+      "No momento não, trabalhamos exclusivamente com atendimento particular com hora marcada. Isso garante tempo dedicado, ambiente organizado, biossegurança rigorosa e acompanhamento."
   },
   {
-    question: "Pessoas com diabetes podem fazer podologia?",
+    question: "Vocês atendem pessoas com diabetes?",
     answer:
-      "Sim, é altamente recomendado. Dayane Camarinha possui capacitação específica em Pé Diabético pela Universidade Facuminas, seguindo protocolos seguros para evitar lesões e infecções."
+      "Sim. é altamente recomendado. O pé diabético exige cuidado preventivo e técnico especializado seguindo protocolos seguros para evitar lesões e infecções. A avaliação é criteriosa e os protocolos são personalizados para cada paciente com esse perfil."
   },
   {
     question: "Com que frequência devo retornar ao podólogo?",
@@ -121,9 +121,9 @@ export const HOME_FAQS = [
       "Para prevenção (podoprofilaxia), o intervalo recomendado é de 30 a 45 dias. Casos como órteses ungueais, micoses ou pé diabético recebem um cronograma personalizado."
   },
   {
-    question: "Como é feita a esterilização dos materiais?",
+    question: "Os materiais são esterilizados?",
     answer:
-      "Todos os instrumentais metálicos passam por limpeza ultrassônica, embalagem individual e esterilização em autoclave hospitalar. Lâminas e insumos de contato são 100% descartáveis."
+      "Sim. Protocolos rigorosos de biossegurança, todos os instrumentais metálicos passam por limpeza ultrassônica, embalagem individual e esterilização em autoclave hospitalar. Lâminas e insumos de contato são 100% descartáveis."
   }
 ];
 
