@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import { ScrollToTopWrapper } from "@/components/ScrollToTopWrapper";
 import Index from "./pages/Index";
 import Services from "./pages/Services";
@@ -22,6 +22,7 @@ const App = () => (
         <ScrollToTopWrapper>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/servicos" element={<Services />} />
             <Route path="/procedimentos/:slug" element={<ProcedureDetail />} />
             <Route path="/sobre-dayane" element={<AboutDayane />} />
