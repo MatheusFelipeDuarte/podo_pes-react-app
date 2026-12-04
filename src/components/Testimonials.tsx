@@ -7,9 +7,6 @@ const Testimonials = () => {
     <section id="depoimentos" className="py-16 lg:py-24 bg-gradient-soft border-b border-border/50">
       <div className="mx-auto px-4 sm:px-6 lg:px-[8%] max-w-[1440px]">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-accent-deep mb-2">
-            Prova Social
-          </p>
           <h2 className="heading-fluid font-serif text-foreground">
             O que nossos pacientes <span className="text-primary-deep">dizem</span>
           </h2>
@@ -17,7 +14,7 @@ const Testimonials = () => {
             <img
               src={googleReviewsLogo}
               alt="Avaliações 5 estrelas no Google"
-              className="h-11 sm:h-12 w-auto object-contain"
+              className="h-20 sm:h-24 w-auto object-contain"
               loading="lazy"
             />
           </div>
