@@ -1,72 +1,76 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FinalCtaSection from "@/components/FinalCtaSection";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { PROCEDURES } from "@/data/procedures";
 import podologiaImg from "@/assets/tratamentos/1-podologia-normal.jpg";
 import peDiabeticoImg from "@/assets/tratamentos/2-pe-diabetico.jpg";
-import micoseImg from "@/assets/tratamentos/4-micose.jpg";
+import laserterapiaImg from "@/assets/tratamentos/laserterapia.jpg";
 import onicoDepoisImg from "@/assets/pes/1-Onicocriptose-depois.jpeg";
 import orteseDepoisImg from "@/assets/pes/4-Ortese-depois.jpeg";
 import rachadurasDepoisImg from "@/assets/pes/3-Rachaduras-depois.jpeg";
 
 const Blog = () => {
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+
   const articles = [
     {
       category: "SAÚDE DOS PÉS",
-      readTime: "4 min de leitura",
       title: "Por que a podologia preventiva vai muito além da estética",
       summary:
         "Entenda como consultas periódicas a cada 30 a 45 dias evitam unhas encravadas, calos dolorosos e infecções.",
       image: podologiaImg,
-      to: "/procedimentos/podologia-completa"
+      slug: "podologia-completa"
     },
     {
       category: "PÉ DIABÉTICO",
-      readTime: "5 min de leitura",
       title: "Cuidados essenciais com os pés de quem tem diabetes",
       summary:
         "Inspeção diária, corte seguro das unhas e escolha correta dos calçados para prevenir lesões e complicações.",
       image: peDiabeticoImg,
-      to: "/procedimentos/pe-diabetico"
+      slug: "pe-diabetico"
     },
     {
       category: "TRATAMENTO",
-      readTime: "4 min de leitura",
       title: "Unha encravada: o que fazer e o que nunca fazer em casa",
       summary:
         "Saiba por que cortar os cantos piora o encravamento e como a remoção técnica alivia a dor sem cirurgia.",
       image: onicoDepoisImg,
-      to: "/procedimentos/unha-encravada"
+      imagePosition: "50% 84%",
+      slug: "unha-encravada"
     },
     {
       category: "LASERTERAPIA",
-      readTime: "4 min de leitura",
       title: "Como identificar e tratar micose nas unhas com eficácia",
       summary:
         "Alteração de cor, espessamento e fragilidade pedem diagnóstico preciso e acompanhamento contínuo.",
-      image: micoseImg,
-      to: "/procedimentos/micose-de-unha-laser"
+      image: laserterapiaImg,
+      imagePosition: "50% 25%",
+      slug: "micose-de-unha-laser"
     },
     {
       category: "ORTONIQUIA",
-      readTime: "3 min de leitura",
       title: "Órtese ungueal: correção discreta para unhas muito curvas",
       summary:
         "Conheça o dispositivo indolor que reeduca o crescimento da unha e evita crises recorrentes.",
       image: orteseDepoisImg,
-      to: "/procedimentos/orteses-ungueais"
+      imagePosition: "50% 78%",
+      slug: "orteses-ungueais"
     },
     {
       category: "PREVENÇÃO",
-      readTime: "3 min de leitura",
       title: "Calcanhares rachados: causas comuns e como recuperar a pele",
       summary:
         "Veja como o desbaste seguro e a hidratação oclusiva restauram a barreira natural da pele.",
       image: rachadurasDepoisImg,
-      to: "/procedimentos/fissuras-e-rachaduras"
+      slug: "fissuras-e-rachaduras"
     }
   ];
+
+  const selectedArticle = articles.find((article) => article.slug === selectedSlug) ?? null;
+  const selectedProcedure = PROCEDURES.find((procedure) => procedure.slug === selectedSlug) ?? null;
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary selection:text-white">
@@ -93,16 +97,18 @@ const Blog = () => {
           <div className="mx-auto px-4 sm:px-6 lg:px-[8%] max-w-[1440px] space-y-12">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {articles.map((article) => (
-                <Link
+                <button
                   key={article.title}
-                  to={article.to}
-                  className="editorial-card overflow-hidden flex flex-col justify-between group"
+                  type="button"
+                  onClick={() => setSelectedSlug(article.slug)}
+                  className="editorial-card overflow-hidden flex flex-col justify-between group text-left cursor-pointer"
                 >
                   <div>
                     <div className="aspect-[16/10] bg-muted overflow-hidden">
                       <img
                         src={article.image}
                         alt={article.title}
+                        style={{ objectPosition: article.imagePosition ?? "50% 50%" }}
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                         loading="lazy"
                       />
@@ -112,7 +118,6 @@ const Blog = () => {
                         <span className="text-primary-deep bg-primary-soft px-2.5 py-1 rounded-full">
                           {article.category}
                         </span>
-                        <span className="text-muted-foreground font-medium">{article.readTime}</span>
                       </div>
                       <h2 className="font-serif text-xl text-foreground group-hover:text-primary-deep transition-colors leading-snug">
                         {article.title}
@@ -121,10 +126,10 @@ const Blog = () => {
                     </div>
                   </div>
                   <div className="px-6 pb-6 pt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-deep">
-                    <span>Ler orientação completa</span>
+                    <span>Ler cuidados e orientações</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
-                </Link>
+                </button>
               ))}
             </div>
 
@@ -152,6 +157,30 @@ const Blog = () => {
 
         <FinalCtaSection />
       </main>
+
+      <Dialog open={Boolean(selectedProcedure)} onOpenChange={(open) => !open && setSelectedSlug(null)}>
+        <DialogContent className="sm:max-w-xl bg-white p-6 sm:p-8 rounded-2xl border-primary/20">
+          <DialogHeader>
+            <DialogTitle className="font-serif text-2xl sm:text-3xl text-foreground font-normal text-left">
+              Cuidados e orientações
+            </DialogTitle>
+            <DialogDescription className="sr-only">
+              {selectedArticle?.title}
+            </DialogDescription>
+          </DialogHeader>
+
+          {selectedProcedure && (
+            <ul className="space-y-3 text-muted-foreground mt-2">
+              {selectedProcedure.careTips.map((tip) => (
+                <li key={tip} className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-primary-deep mt-1 shrink-0" aria-hidden="true" />
+                  <span className="leading-relaxed">{tip}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </DialogContent>
+      </Dialog>
 
       <Footer />
     </div>
