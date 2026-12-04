@@ -1,80 +1,55 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Plus } from "lucide-react";
+import chamarizImg from "@/assets/chamariz.jpg";
+import { HOME_FAQS } from "@/data/clinic";
 
 const FaqSection = () => {
-  const faqList = [
-    {
-      question: "O que é podologia?",
-      answer: "A podologia é uma área da saúde dedicada ao estudo, prevenção e tratamento dos pés e suas alterações."
-    },
-    {
-      question: "Quais são os problemas de saúde comuns aos pés?",
-      answer: "Alguns problemas comuns incluem unhas encravadas, calosidades, verrugas plantares, fungos nas unhas, fissuras nos calcanhares e alterações de pés diabéticos."
-    },
-    {
-      question: "Quando devo procurar um podólogo?",
-      answer: "Podologia é prevenção, realizar consultas preventivas em períodos estipulados (a cada 30 a 45 dias) é o melhor caminho."
-    },
-    {
-      question: "Que tipo de tratamentos a podologia oferece?",
-      answer: "A podologia oferece uma variedade de tratamentos, incluindo limpeza e higienização dos pés, corte correto das unhas, remoção de calosidades, tratamento de micoses nas unhas, unha encravada, órteses e reflexologia."
-    },
-    {
-      question: "É seguro fazer um tratamento de podologia?",
-      answer: "Sim, desde que realizado por um profissional qualificado e seguindo as boas práticas de higiene, biossegurança e esterilização e seguindo as orientações do podólogo corretamente."
-    },
-    {
-      question: "Como prevenir problemas nos pés?",
-      answer: "Para prevenir problemas nos pés, é importante manter uma higiene adequada, secar bem entre os dedos, usar calçados confortáveis e de tamanho adequado, evitar andar descalço em locais públicos e fazer um acompanhamento regular com um podólogo."
-    },
-    {
-      question: "A podologia é indicada para pessoas com diabetes?",
-      answer: "Sim, desde que seja acompanhado por um podólogo capacitado e habilitado em pés diabéticos."
-    },
-    {
-      question: "Quanto tempo dura uma consulta de podologia?",
-      answer: "O tempo de uma consulta pode variar, mas geralmente dura entre 30 a 60 minutos, dependendo do tratamento necessário."
-    },
-    {
-      question: "O tratamento podológico é doloroso?",
-      answer: "Os tratamentos podológicos não causam dor, mas é possível que algumas pessoas sintam algum desconforto, caso já cheguem com inflamações ou dores prévias."
-    }
-  ];
-
   return (
-    <section className="py-16 lg:py-24 bg-white border-b border-border/40" id="faq">
-      <div className="container mx-auto px-4 max-w-4xl text-center">
-        <h3 className="text-base sm:text-lg font-bold text-primary mb-1 uppercase tracking-wider">
-          FAQ
-        </h3>
-        <h2 className="text-3xl lg:text-4xl font-extrabold text-foreground mb-2">
-          Perguntas Frequentes
-        </h2>
-        <h3 className="text-lg sm:text-xl font-medium text-muted-foreground mb-12">
-          Tire todas suas dúvidas
-        </h3>
+    <section id="faq" className="py-16 lg:py-24 bg-white border-b border-border/50">
+      <div className="mx-auto px-4 sm:px-6 lg:px-[8%] max-w-[1440px]">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-5 text-left space-y-6">
+            <div>
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-secondary-deep mb-2">
+                Dúvidas Comuns
+              </p>
+              <h2 className="heading-fluid font-serif text-foreground">
+                Perguntas Frequentes
+              </h2>
+            </div>
 
-        <div className="text-left space-y-3">
-          <Accordion type="single" collapsible className="w-full space-y-3">
-            {faqList.map((item, index) => (
-              <AccordionItem
-                key={index}
-                value={`faq-${index}`}
-                className="bg-white border border-border rounded-xl px-5 sm:px-6 shadow-sm overflow-hidden"
-              >
-                <AccordionTrigger className="text-left font-bold text-foreground text-base sm:text-lg py-5 hover:text-primary transition-smooth hover:no-underline">
-                  {item.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed text-sm sm:text-base pb-5 pt-1">
-                  {item.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+            <div className="max-w-[280px] rounded-2xl overflow-hidden border border-primary/25 shadow-panel bg-white">
+              <img
+                src={chamarizImg}
+                alt="Instrumentais esterilizados utilizados nos atendimentos do Espaço Pés"
+                className="w-full aspect-[4/5] object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <p className="font-serif text-2xl sm:text-3xl lg:text-4xl text-foreground leading-snug mb-8">
+              Esclareça suas principais dúvidas antes da{" "}
+              <span className="text-primary-deep">consulta</span>
+            </p>
+
+            <div className="divide-y divide-border border-y border-border">
+              {HOME_FAQS.map((item) => (
+                <details key={item.question} className="group">
+                  <summary className="flex items-center justify-between gap-4 py-4 px-1 text-base sm:text-lg font-medium text-foreground cursor-pointer list-none hover:text-primary-deep transition-colors">
+                    <span>{item.question}</span>
+                    <Plus
+                      className="w-5 h-5 text-primary-deep shrink-0 transition-transform duration-200 group-open:rotate-45"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <div className="pb-5 px-1 max-w-[65ch] text-[0.98rem] text-muted-foreground leading-relaxed">
+                    {item.answer}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
