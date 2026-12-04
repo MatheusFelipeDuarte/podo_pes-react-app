@@ -25,12 +25,12 @@ const AboutDayane = () => {
 
   const cursosExtracurriculares = [
     "Alta Frequência na Podologia",
-    "Ozonioterapia Aplicada",
     "Micologia Clínica",
     "Podologia Continuada",
     "Podogeriatria",
     "Eletrocautério para Verruga Plantar",
-    "Órteses Ungueais"
+    "Órteses Ungueais",
+    "Ozonioterapia",
   ];
 
   const areasAtuacao = [
@@ -97,7 +97,7 @@ const AboutDayane = () => {
                     Sou podóloga graduada pela UniCesumar e pós-graduada em Podologia com ênfase em Pé Diabético pela Universidade Facuminas. Também sou Técnica em Nutrição e Dietética pelo Colégio Paschoal Dantas, unindo visão integral e cuidado clínico.
                   </p>
                   <p className="text-muted-foreground leading-relaxed">
-                    Com diversas especializações e pós-graduações em Diabetes, Dermatologia e Tratamento de Feridas, atuo no Espaço Pés oferecendo diagnósticos criteriosos, biossegurança rigorosa e atendimento humanizado.
+                    Com diversas pós-graduações em Diabetes, Dermatologia e Tratamento de Feridas, atuo no Espaço Pés oferecendo tratamentos criteriosos, biossegurança rigorosa e atendimento humanizado.
                   </p>
                   <div className="pt-2">
                     <a

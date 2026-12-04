@@ -38,7 +38,7 @@ const AboutDayaneSection = () => {
                 Com uma trajetória pautada pela qualificação contínua, Dayane alia formação técnica em Nutrição e Dietética à graduação em Tecnologia em Podologia pela UniCesumar, oferecendo um cuidado preventivo, completo e integrado.
               </p>
               <p>
-                Pós-graduada em Podologia com ênfase em Pé Diabético pela Universidade Facuminas, atua no tratamento de afecções complexas, feridas e lesões dermatológicas, tendo também atuado como docente convidada em cursos de aperfeiçoamento.
+                Pós-graduada em Podologia com ênfase em Pé Diabético pela Universidade Facuminas, atua no tratamento de afecções complexas, feridas e lesões dermatológicas nos pés, tendo também atuado como docente convidada em cursos de aperfeiçoamento.
               </p>
             </div>
 

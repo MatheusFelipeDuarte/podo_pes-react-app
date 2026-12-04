@@ -9,7 +9,7 @@ const FinalCtaSection = () => {
           Cuide de quem te sustenta o <span className="text-primary">dia inteiro</span>
         </h2>
         <p className="text-base sm:text-lg text-white/75 font-light max-w-2xl mx-auto mt-4 mb-8 leading-relaxed">
-          Agende sua avaliação particular no Espaço Pés em Mogi das Cruzes e experimente um atendimento podológico acolhedor, técnico e sem pressa.
+          Agende sua avaliação na Espaço Pés em Mogi das Cruzes e experimente um atendimento podológico acolhedor, técnico e humanizado.
         </p>
         <a
           href={getWhatsAppUrl()}

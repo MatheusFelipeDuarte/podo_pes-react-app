@@ -21,39 +21,51 @@ const BeforeAfterGallery = () => {
       description:
         "Remoção técnica da espícula causadora de dor e inflamação lateral, com alívio imediato e sem necessidade de cirurgia.",
       beforeImage: onicoAntes,
-      afterImage: onicoDepois
+      afterImage: onicoDepois,
+      beforePosition: "50% 62%",
+      afterPosition: "50% 84%"
     },
     {
       title: "Desbaste de Calosidades e Helomas",
       description:
         "Desbaste seguro e indolor de camadas hiperqueratósicas na região plantar, devolvendo conforto instantâneo ao pisar.",
       beforeImage: desbasteAntes,
-      afterImage: desbasteDepois
+      afterImage: desbasteDepois,
+      beforePosition: "50% 50%",
+      afterPosition: "50% 42%"
     },
     {
       title: "Tratamento de Fissuras e Rachaduras",
       description: "Assepsia, hidratação oclusiva profunda e recuperação de fissuras nos calcanhares.",
       beforeImage: rachadurasAntes,
-      afterImage: rachadurasDepois
+      afterImage: rachadurasDepois,
+      beforePosition: "50% 62%",
+      afterPosition: "50% 38%"
     },
     {
       title: "Aplicação de Órtese Corretiva",
       description: "Correção gradual da curvatura da lâmina ungueal que pressionava as dobras laterais do dedo.",
       beforeImage: orteseAntes,
-      afterImage: orteseDepois
+      afterImage: orteseDepois,
+      beforePosition: "50% 72%",
+      afterPosition: "50% 78%"
     },
     {
       title: "Pé Diabético",
       description: "Cuidado preventivo rigoroso para pés sensíveis e prevenção de complicações em pacientes diabéticos.",
       beforeImage: diabetesAntes,
-      afterImage: diabetesDepois
+      afterImage: diabetesDepois,
+      beforePosition: "50% 45%",
+      afterPosition: "50% 50%"
     },
     {
       title: "Onicomicose",
       description:
         "Tratamento especializado para eliminação de fungos e restauração da estrutura saudável das unhas.",
       beforeImage: micoseAntes,
-      afterImage: micoseDepois
+      afterImage: micoseDepois,
+      beforePosition: "65% 50%",
+      afterPosition: "55% 60%"
     }
   ];
 
@@ -68,20 +80,23 @@ const BeforeAfterGallery = () => {
   };
 
   return (
-    <section id="resultados" className="py-16 lg:py-24 bg-white border-b border-border/50">
-      <div className="mx-auto px-4 sm:px-6 lg:px-[8%] max-w-[1200px] text-center">
+    <section
+      id="resultados"
+      className="scroll-mt-[77px] min-h-[calc(100vh-77px)] flex flex-col justify-center py-10 lg:py-14 bg-white border-b border-border/50"
+    >
+      <div className="mx-auto w-full px-4 sm:px-6 max-w-5xl text-center">
         <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-accent-deep mb-2">
           Evolução Clínica
         </p>
-        <h2 className="heading-fluid font-serif text-foreground mb-4">
+        <h2 className="heading-fluid font-serif text-foreground mb-3">
           Resultados: Antes e <span className="text-primary-deep">Depois</span>
         </h2>
-        <p className="text-muted-foreground text-base sm:text-lg mb-10 max-w-2xl mx-auto">
+        <p className="text-muted-foreground text-base sm:text-lg mb-7 max-w-2xl mx-auto">
           Confira a evolução real de procedimentos realizados no Espaço Pés com técnicas modernas e seguras.
         </p>
 
-        <div className="bg-gradient-soft rounded-2xl p-6 sm:p-10 border border-primary/25 shadow-panel">
-          <div className="mb-6">
+        <div className="bg-gradient-soft rounded-2xl p-5 sm:p-8 border border-primary/25 shadow-panel">
+          <div className="mb-5">
             <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary-deep bg-white px-3.5 py-1 rounded-full border border-primary/25">
               Caso {currentIndex + 1} de {slides.length}
             </span>
@@ -93,11 +108,12 @@ const BeforeAfterGallery = () => {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-6 my-8">
+          <div className="grid sm:grid-cols-2 gap-6 my-6">
             <div className="relative rounded-xl overflow-hidden border border-border bg-muted aspect-[4/3] group">
               <img
                 src={slides[currentIndex].beforeImage}
                 alt={`Antes - ${slides[currentIndex].title}`}
+                style={{ objectPosition: slides[currentIndex].beforePosition }}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
@@ -110,6 +126,7 @@ const BeforeAfterGallery = () => {
               <img
                 src={slides[currentIndex].afterImage}
                 alt={`Depois - ${slides[currentIndex].title}`}
+                style={{ objectPosition: slides[currentIndex].afterPosition }}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />

@@ -11,13 +11,13 @@ const Header = () => {
   const isHomePage = location.pathname === "/";
 
   const navItems = [
-    { label: "Procedimentos", to: isHomePage ? "#procedimentos" : "/#procedimentos", isRoute: false },
-    { label: "Diferenciais", to: isHomePage ? "#diferenciais" : "/#diferenciais", isRoute: false },
-    { label: "Especialista", to: isHomePage ? "#sobre-dayane" : "/sobre-dayane", isRoute: !isHomePage },
-    { label: "Resultados", to: isHomePage ? "#resultados" : "/#resultados", isRoute: false },
-    { label: "Depoimentos", to: isHomePage ? "#depoimentos" : "/#depoimentos", isRoute: false },
-    { label: "Dúvidas", to: isHomePage ? "#faq" : "/#faq", isRoute: false },
-    { label: "Clínica", to: isHomePage ? "#localizacao" : "/#localizacao", isRoute: false },
+    { label: "Procedimentos", to: isHomePage ? "#procedimentos" : "/#procedimentos", isRoute: !isHomePage },
+    { label: "Diferenciais", to: isHomePage ? "#diferenciais" : "/#diferenciais", isRoute: !isHomePage },
+    { label: "Especialista", to: isHomePage ? "#sobre-dayane" : "/#sobre-dayane", isRoute: !isHomePage },
+    { label: "Resultados", to: isHomePage ? "#resultados" : "/#resultados", isRoute: !isHomePage },
+    { label: "Depoimentos", to: isHomePage ? "#depoimentos" : "/#depoimentos", isRoute: !isHomePage },
+    { label: "Dúvidas", to: isHomePage ? "#faq" : "/#faq", isRoute: !isHomePage },
+    { label: "Clínica", to: isHomePage ? "#localizacao" : "/#localizacao", isRoute: !isHomePage },
     { label: "Dicas", to: "/blog", isRoute: true }
   ];
 
@@ -50,7 +50,7 @@ const Header = () => {
           >
             <MapPin className="w-3.5 h-3.5 text-secondary shrink-0" aria-hidden="true" />
             <span className="truncate">
-              Rua Senador Dantas, 484 (Sala 6) - Casarão Maestro Berti, Mogi das Cruzes
+              Rua Senador Dantas, 484 (Sala 6A) - Casarão Maestro Berti, Mogi das Cruzes
             </span>
           </a>
 

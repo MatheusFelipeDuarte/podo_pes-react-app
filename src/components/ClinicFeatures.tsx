@@ -19,16 +19,16 @@ const ClinicFeatures = () => {
     {
       icon: HeartHandshake,
       colorClass: "text-accent",
-      title: "Atendimento Individualizado",
+      title: "Atendimento Humanizado",
       description:
-        "Consultas particulares com hora marcada em sala reservada, sem filas ou pressa."
+        "Consultas com hora marcada em ambiente acolhedor, sem filas ou pressa."
     },
     {
       icon: Zap,
       colorClass: "text-primary",
       title: "Tecnologia e Precisão",
       description:
-        "Laserterapia, alta frequência, eletrocautério e órteses modernas para recuperação confortável."
+        "Laserterapia, alta frequência, eletrocautério. Usando tecnologia para o avanço na recuperação."
     }
   ];
 
