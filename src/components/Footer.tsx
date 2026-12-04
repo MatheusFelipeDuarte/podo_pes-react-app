@@ -9,10 +9,10 @@ const Footer = () => {
   );
 
   const aiLinks = [
-    { name: "ChatGPT", href: `https://chatgpt.com/?q=${aiPrompt}` },
+    { name: "Google IA", href: `https://www.google.com/search?udm=50&q=${aiPrompt}` },
+    // { name: "ChatGPT", href: `https://chatgpt.com/?q=${aiPrompt}` },
     { name: "Claude", href: `https://claude.ai/new?q=${aiPrompt}` },
-    { name: "Perplexity", href: `https://www.perplexity.ai/search?q=${aiPrompt}` },
-    { name: "Google IA", href: `https://www.google.com/search?udm=50&q=${aiPrompt}` }
+    { name: "Perplexity", href: `https://www.perplexity.ai/search?q=${aiPrompt}` }
   ];
 
   return (
