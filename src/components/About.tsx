@@ -100,7 +100,7 @@ const About = () => {
             </div>
 
             <Button variant="default" size="lg" className="w-full sm:w-auto" asChild>
-              <a href="https://wa.me/5511947578967" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/5511947578967?text=Ol%C3%A1!%20Venho%20do%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener noreferrer">
                 Agendar Consulta com Dayane
               </a>
             </Button>

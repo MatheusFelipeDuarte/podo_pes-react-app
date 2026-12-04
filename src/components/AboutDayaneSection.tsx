@@ -55,7 +55,7 @@ const AboutDayaneSection = () => {
 
             <div className="pt-2 flex flex-wrap items-center gap-5">
               <a
-                href={getWhatsAppUrl("Olá! Gostaria de agendar uma consulta com a Dayane.")}
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-pill btn-pill--whatsapp"

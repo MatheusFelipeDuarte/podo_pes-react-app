@@ -90,7 +90,7 @@ const Services = () => {
                     <h3 className="font-serif text-2xl text-foreground">{item.title}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                     <a
-                      href={getWhatsAppUrl(`Olá! Gostaria de agendar atendimento de ${item.title}.`)}
+                      href={getWhatsAppUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-deep hover:underline"

@@ -30,7 +30,10 @@ export const CLINIC_INFO = {
     "https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=-23.52367&dropoff[longitude]=-46.18803&dropoff[nickname]=Espa%C3%A7o%20P%C3%A9s&dropoff[formatted_address]=Rua%20Senador%20Dantas%2C%20484%20-%20Centro%2C%20Mogi%20das%20Cruzes%20-%20SP"
 };
 
-export function getWhatsAppUrl(message: string) {
+export const DEFAULT_WHATSAPP_MESSAGE =
+  "Olá! Venho do site e gostaria de agendar uma consulta.";
+
+export function getWhatsAppUrl(message: string = DEFAULT_WHATSAPP_MESSAGE) {
   const encoded = encodeURIComponent(message);
   return `https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encoded}`;
 }

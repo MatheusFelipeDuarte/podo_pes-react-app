@@ -33,7 +33,7 @@ const Header = () => {
       <div className="bg-surface-footer border-b border-white/10 text-[11px] sm:text-xs text-white/85">
         <div className="mx-auto px-4 sm:px-6 lg:px-[8%] max-w-[1440px] py-1.5 flex items-center justify-between gap-3">
           <a
-            href={getWhatsAppUrl("Olá! Vim do site e gostaria de mais informações.")}
+            href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 font-medium text-white hover:text-primary transition-colors shrink-0"
@@ -105,7 +105,7 @@ const Header = () => {
               )}
 
               <a
-                href={getWhatsAppUrl("Olá! Gostaria de agendar um atendimento.")}
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-pill btn-pill--sm btn-pill--whatsapp ml-2 shrink-0"
@@ -119,7 +119,7 @@ const Header = () => {
 
             <div className="flex items-center gap-2 lg:hidden">
               <a
-                href={getWhatsAppUrl("Olá! Gostaria de agendar um atendimento.")}
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-pill btn-pill--sm btn-pill--whatsapp"

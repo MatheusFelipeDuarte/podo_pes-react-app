@@ -82,7 +82,7 @@ const LocationSection = () => {
 
             <div className="grid grid-cols-2 gap-3">
               <a
-                href={getWhatsAppUrl("Olá! Venho do site e gostaria de mais informações.")}
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-pill btn-pill--sm btn-pill--whatsapp w-full justify-start"

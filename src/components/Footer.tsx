@@ -93,7 +93,7 @@ const Footer = () => {
             <ul className="space-y-2 text-sm text-white/75 font-light">
               <li>
                 <a
-                  href={getWhatsAppUrl("Olá! Vim pelo rodapé do site.")}
+                  href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-primary transition-colors font-medium text-white"

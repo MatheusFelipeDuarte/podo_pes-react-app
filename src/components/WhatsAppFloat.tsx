@@ -4,7 +4,7 @@ const WhatsAppFloat = () => {
   return (
     <aside aria-label="Atendimento via WhatsApp" className="fixed bottom-6 right-6 z-50">
       <a
-        href="https://wa.me/5511947578967?text=Ol%C3%A1,%20venho%20do%20site%20e%20gostaria%20de%20agendar%20um%20atendimento."
+        href="https://wa.me/5511947578967?text=Ol%C3%A1!%20Venho%20do%20site%20e%20gostaria%20de%20agendar%20uma%20consulta."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Abrir conversa no WhatsApp"

@@ -12,7 +12,7 @@ const FinalCtaSection = () => {
           Agende sua avaliação particular no Espaço Pés em Mogi das Cruzes e experimente um atendimento podológico acolhedor, técnico e sem pressa.
         </p>
         <a
-          href={getWhatsAppUrl("Olá! Quero agendar minha consulta no Espaço Pés.")}
+          href={getWhatsAppUrl()}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-pill btn-pill--whatsapp"

@@ -38,7 +38,7 @@ const Services = () => {
 
         <div className="flex justify-center">
           <a
-            href={getWhatsAppUrl("Olá! Gostaria de agendar um procedimento no Espaço Pés.")}
+            href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-pill btn-pill--whatsapp"

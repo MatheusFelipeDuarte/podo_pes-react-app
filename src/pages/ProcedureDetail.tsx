@@ -53,7 +53,7 @@ const ProcedureDetail = () => {
 
                 <div className="pt-1">
                   <a
-                    href={getWhatsAppUrl(procedure.whatsappMessage)}
+                    href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-pill btn-pill--whatsapp"
@@ -185,7 +185,7 @@ const ProcedureDetail = () => {
               Fale diretamente pelo WhatsApp com a clínica Espaço Pés e escolha o melhor horário com Dayane Camarinha.
             </p>
             <a
-              href={getWhatsAppUrl(procedure.whatsappMessage)}
+              href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-pill btn-pill--whatsapp"
