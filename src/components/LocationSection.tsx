@@ -150,7 +150,7 @@ const LocationSection = () => {
             <div className="bg-white rounded-2xl p-4 border border-primary/25 shadow-panel space-y-2 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-muted-foreground">Segunda a sexta</span>
-                <strong className="text-foreground">08h às 18h</strong>
+                <strong className="text-foreground">08h às 20h</strong>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-muted-foreground">Sábado</span>
