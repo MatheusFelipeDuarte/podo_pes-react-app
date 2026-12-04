@@ -128,7 +128,7 @@ export const HOME_FAQS = [
 ];
 
 export const LANDMARKS = [
-  { place: "Praça Oswaldo Cruz", time: "2 min a pé" },
+  { place: "Igreja Matriz", time: "2 min a pé" },
   { place: "Estação Mogi das Cruzes (CPTM)", time: "5 min" },
   { place: "Mogi Shopping", time: "8 min" },
   { place: "Parque Centenário", time: "10 min" }
