@@ -56,8 +56,8 @@ const Header = () => {
 
           <div className="inline-flex items-center gap-1.5 text-white/85 shrink-0 lg:mr-4">
             <Clock className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
-            <span className="hidden sm:inline">Seg a Sex: 8h às 18h</span>
-            <span className="sm:hidden">Seg–Sex: 8h–18h</span>
+            <span className="hidden sm:inline">Seg a Sex: 8h às 20h</span>
+            <span className="sm:hidden">Seg–Sex: 8h–20h</span>
             <span className="text-white/35" aria-hidden="true">&bull;</span>
             <span className="hidden sm:inline">Sábado: 9h às 17h</span>
             <span className="sm:hidden">Sáb: 9h–17h</span>
