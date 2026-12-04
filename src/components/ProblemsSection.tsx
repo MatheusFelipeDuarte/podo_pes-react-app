@@ -62,7 +62,7 @@ const ProblemsSection = () => {
               asChild
             >
               <a
-                href="https://wa.me/5511947578967?text=Ol%C3%A1,%20venho%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
+                href="https://wa.me/5511947578967?text=Ol%C3%A1!%20Venho%20do%20site%20e%20gostaria%20de%20agendar%20uma%20consulta."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2"

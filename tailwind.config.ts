@@ -14,6 +14,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["Geist", "system-ui", "-apple-system", "sans-serif"],
+        serif: ["Spectral", "Georgia", "serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -24,16 +28,24 @@ export default {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
           soft: "hsl(var(--primary-soft))",
+          deep: "hsl(var(--primary-deep))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
           soft: "hsl(var(--secondary-soft))",
+          deep: "hsl(var(--secondary-deep))",
         },
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
           soft: "hsl(var(--accent-soft))",
+          deep: "hsl(var(--accent-deep))",
+        },
+        surface: {
+          dark: "hsl(var(--surface-dark))",
+          mid: "hsl(var(--surface-mid))",
+          footer: "hsl(var(--surface-footer))",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",

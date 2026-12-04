@@ -1,119 +1,152 @@
-import { Separator } from "@/components/ui/separator";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  Instagram,
-  Heart,
-  ShieldCheck,
-  Award
-} from "lucide-react";
 import { Link } from "react-router-dom";
+import { ShieldCheck, Award } from "lucide-react";
 import logo from "@/assets/logo-espacopes.jpg";
+import { CLINIC_INFO, getWhatsAppUrl } from "@/data/clinic";
 
 const Footer = () => {
+  const aiPrompt = encodeURIComponent(
+    `Pesquise informações sobre a clínica ${CLINIC_INFO.fullName}, da podóloga ${CLINIC_INFO.specialist}, localizada na ${CLINIC_INFO.fullAddress}.`
+  );
+
+  const aiLinks = [
+    { name: "Google IA", href: `https://www.google.com/search?udm=50&q=${aiPrompt}` },
+    // { name: "ChatGPT", href: `https://chatgpt.com/?q=${aiPrompt}` },
+    { name: "Claude", href: `https://claude.ai/new?q=${aiPrompt}` },
+    { name: "Perplexity", href: `https://www.perplexity.ai/search?q=${aiPrompt}` }
+  ];
+
   return (
-    <footer className="bg-foreground text-white">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+    <footer className="bg-surface-footer text-white border-t border-surface-mid">
+      <div className="mx-auto px-4 sm:px-6 lg:px-[8%] max-w-[1440px] pt-12 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
           <div className="space-y-4">
-            <div className="bg-white p-2 rounded-xl inline-block max-w-[160px]">
-              <img src={logo} alt="Espaço Pés" className="h-12 w-auto object-contain" />
-            </div>
-            <p className="text-white/80 text-sm leading-relaxed">
-              Clínica de podologia especializada em saúde dos pés e pé diabético em Mogi das Cruzes. Atendimento particular com cuidado humanizado por Dayane Camarinha.
+            <Link to="/" className="inline-block bg-white px-3 py-1.5 rounded-xl">
+              <img src={logo} alt="Espaço Pés Podologia" className="h-11 w-auto object-contain" />
+            </Link>
+            <p className="text-sm text-white/75 leading-relaxed max-w-sm font-light">
+              Clínica de podologia especializada em saúde dos pés e pé diabético em Mogi das Cruzes, sob cuidado de Dayane Camarinha.
             </p>
-            <div>
+            <div className="flex flex-wrap gap-3 text-xs text-white/70 pt-1">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-primary" aria-hidden="true" />
+                Biossegurança hospitalar
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Award className="w-4 h-4 text-accent" aria-hidden="true" />
+                Certificação Facuminas
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/90">
+              Navegação
+            </h3>
+            <ul className="space-y-2 text-sm text-white/70">
+              <li>
+                <a href="/#procedimentos" className="hover:text-primary transition-colors">
+                  Procedimentos
+                </a>
+              </li>
+              <li>
+                <a href="/#diferenciais" className="hover:text-primary transition-colors">
+                  Diferenciais
+                </a>
+              </li>
+              <li>
+                <Link to="/sobre-dayane" className="hover:text-primary transition-colors">
+                  Sobre Dayane Camarinha
+                </Link>
+              </li>
+              <li>
+                <a href="/#resultados" className="hover:text-primary transition-colors">
+                  Resultados
+                </a>
+              </li>
+              <li>
+                <a href="/#depoimentos" className="hover:text-primary transition-colors">
+                  Depoimentos
+                </a>
+              </li>
+              <li>
+                <a href="/#faq" className="hover:text-primary transition-colors">
+                  Perguntas Frequentes
+                </a>
+              </li>
+              <li>
+                <a href="/#localizacao" className="hover:text-primary transition-colors">
+                  Clínica e Localização
+                </a>
+              </li>
+              <li>
+                <Link to="/blog" className="hover:text-primary transition-colors">
+                  Dicas de Podologia
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/90">
+              Contato
+            </h3>
+            <ul className="space-y-2 text-sm text-white/75 font-light">
+              <li>
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors font-medium text-white"
+                >
+                  WhatsApp: {CLINIC_INFO.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${CLINIC_INFO.email}`} className="hover:text-primary transition-colors">
+                  {CLINIC_INFO.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CLINIC_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
+                  Instagram: {CLINIC_INFO.instagramHandle}
+                </a>
+              </li>
+              <li className="pt-1 text-white/65">
+                {CLINIC_INFO.addressLine1}
+                <br />
+                {CLINIC_INFO.addressLine2} — {CLINIC_INFO.addressCity}
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="py-5 border-b border-white/10 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.82rem] font-light text-white/65">
+          <span>Pesquise a Espaço Pés na IA:</span>
+          <div className="flex flex-wrap gap-4">
+            {aiLinks.map((ai) => (
               <a
-                href="https://www.instagram.com/espacopes.podologia"
+                key={ai.name}
+                href={ai.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-white/90 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg transition-smooth"
+                className="underline underline-offset-4 hover:text-primary transition-colors"
               >
-                <Instagram className="w-4 h-4 text-pink-400" />
-                <span>@espacopes.podologia</span>
+                {ai.name}
               </a>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-base font-bold text-white uppercase tracking-wider">Tratamentos</h4>
-            <ul className="space-y-2 text-sm text-white/70">
-              <li><a href="#servicos" className="hover:text-primary transition-smooth">Podologia Completa</a></li>
-              <li><a href="#servicos" className="hover:text-primary transition-smooth">Unhas Encravadas</a></li>
-              <li><a href="#servicos" className="hover:text-primary transition-smooth">Desbaste de Calos</a></li>
-              <li><a href="#servicos" className="hover:text-primary transition-smooth">Pé Diabético Especializado</a></li>
-              <li><a href="#servicos" className="hover:text-primary transition-smooth">Laserterapia Podológica</a></li>
-              <li><a href="#servicos" className="hover:text-primary transition-smooth">Tratamento com Órteses</a></li>
-              <li><a href="#servicos" className="hover:text-primary transition-smooth">Reflexologia Podal</a></li>
-              <li><a href="#servicos" className="hover:text-primary transition-smooth">Podopediatria</a></li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-base font-bold text-white uppercase tracking-wider">Navegação</h4>
-            <ul className="space-y-2 text-sm text-white/70">
-              <li><a href="#" className="hover:text-primary transition-smooth">Início</a></li>
-              <li><a href="#problemas" className="hover:text-primary transition-smooth">Problemas que Tratamos</a></li>
-              <li><a href="#servicos" className="hover:text-primary transition-smooth">Nossos Serviços</a></li>
-              <li><a href="#sobre-clinica" className="hover:text-primary transition-smooth">A Clínica</a></li>
-              <li><a href="#sobre-dayane" className="hover:text-primary transition-smooth">Sobre a Especialista</a></li>
-              <li><a href="#resultados" className="hover:text-primary transition-smooth">Casos de Sucesso</a></li>
-              <li><a href="#depoimentos" className="hover:text-primary transition-smooth">Depoimentos</a></li>
-              <li><a href="#faq" className="hover:text-primary transition-smooth">Perguntas Frequentes</a></li>
-              <li><a href="#contato" className="hover:text-primary transition-smooth">Localização e Contato</a></li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-base font-bold text-white uppercase tracking-wider">Contato & Local</h4>
-            <div className="space-y-3 text-sm text-white/80">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-primary flex-shrink-0 mt-1" />
-                <span>Rua Senador Dantas, 484 (Sala 6) - Casarão Maestro Berti - Centro, Mogi das Cruzes - SP</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-accent flex-shrink-0" />
-                <a href="https://wa.me/5511947578967" target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                  (11) 94757-8967
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-secondary flex-shrink-0" />
-                <span>espacopes1@gmail.com</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-primary flex-shrink-0" />
-                <span>Seg à Sex: 08:00 às 18:00</span>
-                <span>Sábado: 09:00 às 14:00</span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        <Separator className="bg-white/10 mb-8" />
-
-        <div className="grid sm:grid-cols-3 gap-4 mb-8 text-center text-xs text-white/70">
-          <div className="flex items-center justify-center gap-2 p-3 rounded-lg bg-white/5">
-            <ShieldCheck className="w-4 h-4 text-primary" />
-            <span>Biossegurança e esterilização hospitalar</span>
-          </div>
-          <div className="flex items-center justify-center gap-2 p-3 rounded-lg bg-white/5">
-            <Award className="w-4 h-4 text-accent" />
-            <span>Certificação em Pé Diabético (Facuminas)</span>
-          </div>
-          <div className="flex items-center justify-center gap-2 p-3 rounded-lg bg-white/5">
-            <Heart className="w-4 h-4 text-pink-400" />
-            <span>Atendimento acolhedor e particular</span>
-          </div>
-        </div>
-
-        <Separator className="bg-white/10 mb-6" />
-
-        <div className="flex flex-col sm:flex-row items-center justify-between text-white/60 text-xs gap-3">
-          <p>© {new Date().getFullYear()} Espaço Pés - Dayane Camarinha Podologia. Todos os direitos reservados.</p>
-          <p>Mogi das Cruzes - SP</p>
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/55">
+          <p>
+            &copy; {new Date().getFullYear()} {CLINIC_INFO.fullName}. Todos os direitos reservados.
+          </p>
+          <p>{CLINIC_INFO.addressCity}</p>
         </div>
       </div>
     </footer>
